@@ -1,4 +1,3 @@
-
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -35,9 +34,7 @@ int main() {
     int n, m;
     cin >> n >> m;
 
-    vector<tuple<int, int, long long>> edges(m);
-
-    long long total = 0;
+    vector<tuple<long long, int, int>> edges(m);
 
     for (int i = 0; i < m; i++) {
         int u, v;
@@ -46,22 +43,21 @@ int main() {
         cin >> u >> v >> w;
 
         edges[i] = {w, u, v};
-        total += w;
     }
 
     sort(edges.begin(), edges.end());
 
     DSU dsu(n);
 
-    long long mst = 0;
+    long long ans = 0;
 
     for (auto [w, u, v] : edges) {
-        if (dsu.unite(u, v)) {
-            mst += w;
+        if (!dsu.unite(u, v) && w > 0) {
+            ans += w;
         }
     }
 
-    cout << total - mst << '\n';
+    cout << ans << '\n';
 
     return 0;
 }
